@@ -7,76 +7,48 @@
 <p align="center">Proyecto de análisis reproducible en Python</p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.17466216"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17466216.svg"></a>
-  <img src="https://img.shields.io/badge/Code-MIT-blue.svg">
-  <img src="https://img.shields.io/badge/Data-CC%20BY%204.0-green.svg">
-  <img src="https://img.shields.io/badge/INE-EGATUR%20%7C%20FRONTUR-orange.svg">
-  <img src="https://img.shields.io/badge/ISTAC-Turismo-blue.svg">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-yellow.svg">
-  <img src="https://img.shields.io/badge/Reproducible-Yes-success.svg">
-  <img src="https://img.shields.io/badge/Theme-Pearl%20%2B%20Okabe--Ito-purple.svg">
-  <img src="https://img.shields.io/badge/Pipeline-Automatizado-lightgrey.svg">
+  <a href="https://doi.org/10.5281/zenodo.17659782">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17659782.svg" alt="DOI">
+  </a>
+  <br><br>
+  <img src="https://img.shields.io/badge/Code-MIT-blue.svg" alt="MIT">
+  <img src="https://img.shields.io/badge/Data-CC%20BY%204.0-green.svg" alt="CC BY 4.0">
+  <img src="https://img.shields.io/badge/INE-EGATUR%20%7C%20FRONTUR-orange.svg" alt="EGATUR FRONTUR">
+  <img src="https://img.shields.io/badge/ISTAC-Turismo-blue.svg" alt="ISTAC">
+  <br><br>
+  <img src="https://img.shields.io/badge/Python-3.11-yellow.svg" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/Reproducible-Yes-success.svg" alt="Reproducible (pipeline)">
+  <img src="https://img.shields.io/badge/Theme-Pearl%20%2B%20Okabe--Ito-purple.svg" alt="Pearl + Okabe-Ito">
+  <img src="https://img.shields.io/badge/Pipeline-Automatizado-lightgrey.svg" alt="Pipeline automatizado">
 </p>
 
 ---
 
 ## Resumen del proyecto
 
-Este repositorio presenta un análisis **cuantitativo y 100% reproducible** del  
-**gasto turístico en Canarias (2016–2024)**, combinando datos oficiales de:
-
-- **EGATUR** (gasto total y gasto medio)
-- **FRONTUR** (turistas internacionales)
-- **ISTAC** (turismo no residente en Canarias)
-- **IPC Base 2016 y Base 2021** (empalme robusto con anclaje en 2019)
-
-Todos los valores monetarios se expresan en **términos reales**, ajustados por IPC y libres de distorsiones por:
-
-- Cambios de base estadística  
-- Inflación  
-- Efecto COVID-19  
-- Ceros estructurales o meses ausentes  
-- Anomalías metodológicas
+Análisis cuantitativo y reproducible del gasto turístico real en Canarias (2016–2024) usando EGATUR, FRONTUR, ISTAC e IPC (Bases 2016 y 2021), con empalme robusto anclado en 2019.
 
 ---
 
 ## Objetivos analíticos
 
-El proyecto responde a cuatro preguntas clave:
+1. Evolución del gasto turístico real.
+2. Cambios en la contribución económica por países emisores.
+3. Evolución del gasto medio real por turista.
+4. Estacionalidad del gasto.
 
-1. **¿Cómo evoluciona el gasto turístico real en Canarias?**  
-2. **¿Qué mercados emisores aumentan o reducen su contribución económica?**  
-3. **¿Cómo evoluciona el gasto medio real por turista?**  
-4. **¿Ha cambiado la estacionalidad del gasto?**
-
-Indicadores generados:
-
-- Series reales 2016–2024  
-- CAGR (tasa compuesta de crecimiento)  
-- Participación por países  
-- Pequeños múltiples por mercado  
-- Gasto medio real  
-- Gap nominal–real  
-- Estacionalidad mensual y rolling 12  
+Indicadores generados: series reales, CAGR, participación por países, pequeños múltiples, gasto medio real, brecha nominal–real, estacionalidad.
 
 ---
 
 ## Resultados clave (2016–2024)
 
-- **Recuperación sólida** del gasto real tras la pandemia.
-- **Francia e Italia** lideran el crecimiento real acumulado.
-- **Países Nórdicos** muestran un descenso estructural.
-- **Reino Unido** sigue siendo el pilar económico principal.
-- El **gasto medio real** crece con fuerza a partir de 2022.
-- La **estacionalidad permanece estable** (marzo, julio, noviembre).
-
-Documentación completa:
-
-- `docs/informe_final.pdf`  
-- `docs/metodologia.md`
+* Recuperación sólida del gasto real.
+* Francia e Italia como motores de crecimiento.
+* Descenso estructural en Países Nórdicos.
+* Reino Unido sigue siendo el pilar económico.
+* Fuerte mejora del gasto medio real desde 2022.
+* Estacionalidad estable.
 
 ---
 
@@ -121,22 +93,15 @@ Documentación completa:
 
 ## Reproducibilidad
 
-### Crear el entorno
-
-```bash
+```
 conda env create -f environment.yml
 conda activate turismo
-```
-
-### Ejecutar el pipeline completo
-
-```bash
 python scripts/07_run_all.py
 ```
 
-### O mediante menú CLI:
+O:
 
-```bash
+```
 python scripts/main.py
 ```
 
@@ -144,23 +109,23 @@ python scripts/main.py
 
 ## Documentación adicional
 
-- Metodología detallada → `docs/metodologia.md`  
-- Informe final → `docs/informe_final.pdf`  
-- DOI → https://doi.org/10.5281/zenodo.17466216  
+* Metodología detallada → docs/metodologia.md
+* Informe final → docs/informe_final.pdf
+* DOI → [https://doi.org/10.5281/zenodo.17659782](https://doi.org/10.5281/zenodo.17659782)
 
 ---
 
 ## Licencias
 
-- **Código:** MIT  
-- **Documentación y figuras:** CC BY 4.0  
-- **Datos:** INE · ISTAC  
+* Código: MIT
+* Documentación y figuras: CC BY 4.0
+* Datos: INE · ISTAC
 
 ---
 
-## Cómo citar este trabajo (APA)
+## Cita (APA)
 
-Castro, J. (2025). *Evolución del gasto turístico en Canarias (2016–2024): Análisis reproducible con datos oficiales EGATUR, FRONTUR e ISTAC*. Zenodo. https://doi.org/10.5281/zenodo.17466216
+Castro, J. (2025). *Evolución del gasto turístico en Canarias (2016–2024): Análisis reproducible con datos oficiales EGATUR, FRONTUR e ISTAC*. Zenodo. [https://doi.org/10.5281/zenodo.17659782](https://doi.org/10.5281/zenodo.17659782)
 
 ---
 
@@ -168,8 +133,6 @@ Castro, J. (2025). *Evolución del gasto turístico en Canarias (2016–2024): A
 
 **Jesús Castro · JESUSCASTRODATA**
 
-- GitHub: https://github.com/JESUSCASTRODATA  
-- Portfolio: https://jesuscastrodata.github.io  
-- LinkedIn: https://www.linkedin.com/in/jesuscastrodata  
-
-
+* GitHub: [https://github.com/JESUSCASTRODATA](https://github.com/JESUSCASTRODATA)
+* Portfolio: [https://jesuscastrodata.github.io](https://jesuscastrodata.github.io)
+* LinkedIn: [https://www.linkedin.com/in/jesuscastrodata](https://www.linkedin.com/in/jesuscastrodata)
