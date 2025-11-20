@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-11-17T22:26:48.266691",
+  "fuentes": [
+    "data/raw/ipc_base_2016_2002_2021_canarias.csv",
+    "data/raw/ipc_base_2021_2022_2023_canarias.tsv"
+  ],
+  "exclude_months": [
+    "2021-12"
+  ],
+  "anchor_year": 2019,
+  "factor_empalme": 1.065875,
+  "rango_full": [
+    "2002-01-01",
+    "2025-09-01"
+  ],
+  "rango_recorte_2016_2022": [
+    "2016-01-01",
+    "2022-12-01"
+  ],
+  "n_meses_full": 285,
+  "n_meses_recorte": 84,
+  "valores_positivos": true
+}

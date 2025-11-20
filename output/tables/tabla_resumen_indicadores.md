@@ -1,0 +1,11 @@
+Tabla resumen de indicadores clave (2016–2024)
+
+| pais                                       |   cagr_real_pct |   peso_2024_pct |   delta_gasto_millones | cambio_estacional   | comentario_sintesis                                                                       |
+|:-------------------------------------------|----------------:|----------------:|-----------------------:|:--------------------|:------------------------------------------------------------------------------------------|
+| Francia                                    |             3.8 |             4.4 |                  219.0 | Estable             | Crecimiento sostenido y aumento de peso relativo.                                         |
+| Italia                                     |             5.5 |             4.0 |                  266.5 | Estable             | Mercado en expansión, refuerza su contribución al gasto real.                             |
+| Países Nórdicos                            |            -2.4 |             9.3 |                 -381.2 | Estable             | Contracción estructural y pérdida de relevancia.                                          |
+| Reino Unido                                |             3.3 |            35.0 |                 1548.8 | Estable             | Pilar económico estable, sin crecimiento real significativo.                              |
+| Alemania                                   |             1.0 |            18.9 |                  280.4 | Estable             | Mercado maduro, aporta volumen pero crece poco en términos reales.                        |
+| Total mercados foco                        |             1.9 |            71.6 |                 1933.5 | Estable             | Recuperación real del conjunto de mercados foco, con refuerzo de algunos emisores clave.  |
+| Total gasto turístico (todos los mercados) |             2.6 |           100.0 |                 3631.5 | Estable             | Tendencia estructural del gasto turístico real agregado en Canarias (todos los mercados). |

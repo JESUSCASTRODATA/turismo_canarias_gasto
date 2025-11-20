@@ -1,0 +1,14 @@
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+openpyxl>=3.1
+pyarrow>=14.0
+jupyterlab>=4.0
+ipykernel>=6.29
+notebook>=7.0
+requests>=2.31
+tqdm>=4.66
+country_converter>=1.2
+pycountry>=23.12

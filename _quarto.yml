@@ -1,0 +1,42 @@
+project:
+  type: website
+  output-dir: docs/_site    # salida HTML aquí (puedes cambiarlo a docs si quieres)
+
+lang: es
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    anchor-sections: true
+    code-fold: true
+    link-external-icon: true
+    link-external-newwindow: true
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=2.5cm
+    fontsize: 11pt
+
+# Muy importante: que el proyecto vea figuras y tablas
+resources:
+  - output/figures/**
+  - output/tables/**
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+
+website:
+  title: "Evolución del Gasto Turístico en Canarias"
+  navbar:
+    left:
+      - href: docs/informe_final.qmd
+        text: Informe final
+      - href: docs/metodologia.md
+        text: Metodología
+

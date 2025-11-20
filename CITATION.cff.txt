@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si usas este proyecto, por favor cítalo como se indica abajo."
+title: "Evolución del gasto turístico en Canarias (2016–2024)"
+authors:
+  - family-names: Castro
+    given-names: Jesús
+    affiliation: JESUSCASTRODATA
+date-released: 2025-11-08
+license: MIT
+repository-code: "https://github.com/JESUSCASTRODATA/turismo_canarias_gasto"
+doi: "10.5281/zenodo.17465216"
+keywords:
+  - turismo
+  - canarias
+  - egatur
+  - frontur
+  - python
+  - open data

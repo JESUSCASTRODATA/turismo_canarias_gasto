@@ -1,0 +1,8 @@
+﻿check,status,detalle,timestamp
+Columnas esperadas,OK,Columnas correctas,2025-11-07 01:08:47
+Solo Dato base,OK,OK: solo Dato base,2025-11-07 01:08:47
+Rango años (2016–2025),WARN,Años detectados: [],2025-11-07 01:08:47
+Duplicados por periodo,OK,Sin duplicados,2025-11-07 01:08:47
+Valores no numéricos,OK,Sin NaN en gasto,2025-11-07 01:08:47
+Gasto positivo,WARN,Existen valores ≤ 0,2025-11-07 01:08:47
+Orden temporal,WARN,Fechas no ordenadas (se reordenará al exportar),2025-11-07 01:08:47

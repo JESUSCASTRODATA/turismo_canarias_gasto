@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-11-18T09:19:56.665920",
+  "archivo_gasto_nominal": "D:\\turismo_canarias_gasto\\data\\processed\\gasto_real_pais_anual_2016_2024.csv",
+  "archivo_ipc_mensual": "D:\\turismo_canarias_gasto\\data\\processed\\ipc_canarias_2016base_mensual_full.csv",
+  "year_min": 2016,
+  "year_max": 2024,
+  "anchor_year": 2019,
+  "anchor_ipc_2016base_media": 103.70775,
+  "anios_ipc_disponibles": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "n_filas_salida": 45,
+  "ipc_base2019_min": 96.425,
+  "ipc_base2019_max": 118.808
+}

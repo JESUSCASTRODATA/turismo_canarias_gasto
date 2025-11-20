@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-11-18T16:53:40.735640",
+  "fuente": "data\\raw\\istac_turistas_canarias_pais_2000_2024.tsv",
+  "residencia_usada": "solo_total_residencia",
+  "periodo_min": "2016-01",
+  "periodo_max": "2025-09",
+  "filas_mes_validas": 117,
+  "n_ceros_version_graficos": 2,
+  "checks": {
+    "sin_nulos_en_version_ceros": true,
+    "continuidad_mensual_version_ceros": true,
+    "orden_cronologico": true,
+    "plausible_max_<=2_500_000": true,
+    "plausible_p5_>=20000": true
+  }
+}

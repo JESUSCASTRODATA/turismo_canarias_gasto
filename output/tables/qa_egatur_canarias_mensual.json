@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-11-17T22:26:38.819408",
+  "archivo_entrada": "data\\raw\\egatur_canarias_gasto_total_mensual_2016_2022.csv",
+  "filas_total": 108,
+  "anio_min": 2016,
+  "anio_max": 2024,
+  "reescalado_desde_miles": false,
+  "n_nan_total": 2,
+  "n_ceros_convertidos_a_nan": 2,
+  "p95_millones": 1992.9650000000001,
+  "checks": {
+    "continuidad_mensual_periodos": true,
+    "orden_cronologico": true,
+    "magnitud_plausible_millones_p95_<=3000": true
+  }
+}
