@@ -76,3 +76,5 @@ _site/
 *.tmp
 *.bak
 *.old
+
+/.quarto/

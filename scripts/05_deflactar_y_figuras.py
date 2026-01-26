@@ -1,17 +1,16 @@
 # ==============================================================
-# 05_deflactar_y_figuras.py  (v2.2)
+# 05_deflactar_y_figuras.py  (v2.4)
 # JESUSCASTRODATA · Deflactar (base YEAR=100) + Figuras (gap y rolling12)
 # - Usa IPC empalmado (04_limpieza_ipc_canarias.py) para deflactar el gasto.
 # - Base YEAR configurable (por defecto 2019).
 # - Exporta CSV con columnas:
 #   periodo, gasto_nominal, ipc, ipc_base, ipc_base<YEAR>, gasto_real
-# - Genera 3 figuras: nivel, brecha inflacionaria y media móvil 12M.
+# - Genera 3 figuras: nivel, efecto precios y media móvil 12M.
 # ==============================================================
 
 from pathlib import Path
 import argparse
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
@@ -28,24 +27,36 @@ for p in [OUT.parent, FIG_BASE.parent, FIG_GAP.parent, FIG_ROLL.parent]:
 
 # --- Tema Pearl + Okabe–Ito (sin seaborn) ---
 PEARL_BG = "#FAF9F6"
-OKABE = ["#E69F00", "#56B4E9", "#009E73", "#F0E442",
-         "#0072B2", "#D55E00", "#CC79A7", "#999999"]
+OKABE = [
+    "#E69F00", "#56B4E9", "#009E73", "#F0E442",
+    "#0072B2", "#D55E00", "#CC79A7", "#999999"
+]
+
 plt.rcParams.update({
-    "axes.facecolor": PEARL_BG, "figure.facecolor": PEARL_BG, "grid.color": "#D8D8D8",
-    "axes.edgecolor": "#333333", "axes.labelcolor": "#222222",
-    "xtick.color": "#222222", "ytick.color": "#222222", "font.family": "Segoe UI"
+    "axes.facecolor": PEARL_BG,
+    "figure.facecolor": PEARL_BG,
+    "grid.color": "#D8D8D8",
+    "axes.edgecolor": "#333333",
+    "axes.labelcolor": "#222222",
+    "xtick.color": "#222222",
+    "ytick.color": "#222222",
+    "font.family": "Segoe UI",
 })
 
+
 def yfmt(ax):
+    """Formateo de eje Y en miles con separador de miles europeo."""
     ax.yaxis.set_major_formatter(
         FuncFormatter(lambda y, _: f"{int(y):,}".replace(",", "."))
     )
 
+
 def detectar_columna_ipc(ipc_df: pd.DataFrame) -> str:
+    """Detecta la columna de IPC entre varios posibles nombres."""
     cols_lower = {c.lower(): c for c in ipc_df.columns}
     candidatos = [
         "indice_2016base", "indice2016", "indice",
-        "ipc", "ipc_2016base", "valor", "indice_base2016"
+        "ipc", "ipc_2016base", "valor", "indice_base2016",
     ]
     for c in candidatos:
         if c in cols_lower:
@@ -54,8 +65,9 @@ def detectar_columna_ipc(ipc_df: pd.DataFrame) -> str:
         f"❌ No se encontró la columna de IPC. Columnas: {list(ipc_df.columns)}"
     )
 
+
 def cargar_y_deflactar(gasto_path: Path, ipc_path: Path, base_year: int) -> pd.DataFrame:
-    # Lecturas
+    """Carga gasto + IPC, aplica base YEAR=100 y calcula gasto real."""
     gasto = pd.read_csv(gasto_path, parse_dates=["periodo"]).sort_values("periodo")
     ipc   = pd.read_csv(ipc_path,   parse_dates=["periodo"]).sort_values("periodo")
 
@@ -70,7 +82,7 @@ def cargar_y_deflactar(gasto_path: Path, ipc_path: Path, base_year: int) -> pd.D
     print(f"⏱ Rango gasto: {min_g} → {max_g}")
     print(f"⏱ Rango IPC:   {min_i} → {max_i}")
 
-    # Detectar y preparar IPC
+    # Detectar y preparar IPC mensual (relleno mensual MS + interpolación suave)
     ipc_col = detectar_columna_ipc(ipc)
     ipc = (
         ipc.rename(columns={ipc_col: "ipc"})[["periodo", "ipc"]]
@@ -81,7 +93,7 @@ def cargar_y_deflactar(gasto_path: Path, ipc_path: Path, base_year: int) -> pd.D
            .reset_index()
     )
 
-    # Merge
+    # Merge gasto + IPC
     df = gasto.merge(ipc, on="periodo", how="left")
     faltan = df["ipc"].isna().sum()
     if faltan:
@@ -105,7 +117,6 @@ def cargar_y_deflactar(gasto_path: Path, ipc_path: Path, base_year: int) -> pd.D
     print(f"🔧 Base {base_year}=100 → IPC medio {base_val:.2f}")
 
     df["ipc_base"] = df["ipc"] / base_val * 100.0
-    # Alias explícito con el año en el nombre (manteniendo ipc_base para compatibilidad)
     df[f"ipc_base{base_year}"] = df["ipc_base"]
 
     # Gasto real
@@ -114,13 +125,18 @@ def cargar_y_deflactar(gasto_path: Path, ipc_path: Path, base_year: int) -> pd.D
             f"❌ Falta columna 'total' en {gasto_path}. Columnas: {list(df.columns)}"
         )
     df["gasto_nominal"] = df["total"]
-    df["gasto_real"]    = df["gasto_nominal"] / (df["ipc_base"] / 100.0)
+    df["gasto_real"] = df["gasto_nominal"] / (df["ipc_base"] / 100.0)
 
-    df = df[["periodo", "gasto_nominal", "ipc", "ipc_base",
-             f"ipc_base{base_year}", "gasto_real"]].sort_values("periodo")
+    df = df[[
+        "periodo", "gasto_nominal", "ipc", "ipc_base",
+        f"ipc_base{base_year}", "gasto_real"
+    ]].sort_values("periodo")
+
     return df
 
+
 def fig_basica(df: pd.DataFrame, out_path: Path):
+    """Figura 1: niveles nominal vs real."""
     fig, ax = plt.subplots(figsize=(12, 5.5))
     ax.plot(
         df["periodo"], df["gasto_nominal"],
@@ -128,18 +144,25 @@ def fig_basica(df: pd.DataFrame, out_path: Path):
     )
     ax.plot(
         df["periodo"], df["gasto_real"],
-        lw=2, color=OKABE[0], label="Gasto real (base=100)"
+        lw=2, color=OKABE[0],
+        label="Gasto real (descontando la subida de precios)"  # [AJUSTE]
     )
     ax.grid(True, linestyle=":", alpha=0.6)
-    ax.set_title("Evolución del gasto turístico: nominal vs real", fontsize=13)
+    ax.set_title(
+        "Gasto turístico en Canarias: nominal vs real (ajustado por precios)",
+        fontsize=13,
+    )
     ax.set_xlabel("Periodo")
     ax.set_ylabel("Millones €")
     ax.legend(frameon=False)
     yfmt(ax)
     fig.tight_layout()
     fig.savefig(out_path, dpi=300, facecolor=PEARL_BG)
+    plt.close(fig)
+
 
 def fig_gap(df: pd.DataFrame, out_path: Path):
+    """Figura 2: efecto de la subida de precios (gap nominal–real)."""
     fig, ax = plt.subplots(figsize=(12, 5.8))
     ax.plot(
         df["periodo"], df["gasto_nominal"],
@@ -147,30 +170,38 @@ def fig_gap(df: pd.DataFrame, out_path: Path):
     )
     ax.plot(
         df["periodo"], df["gasto_real"],
-        lw=2.4, color=OKABE[0], label="Gasto real (base=100)"
+        lw=2.4, color=OKABE[0],
+        label="Gasto real (descontando la subida de precios)"  # [AJUSTE]
     )
     ax.fill_between(
         df["periodo"], df["gasto_real"], df["gasto_nominal"],
         where=(df["gasto_nominal"] >= df["gasto_real"]),
         interpolate=True, color=OKABE[0], alpha=0.18,
-        label="Brecha inflacionaria (nominal − real)"
+        label="Efecto de la subida de precios (nominal − real)",
     )
     ax.grid(True, linestyle=":", alpha=0.55)
-    ax.set_title("Gasto nominal vs real — Brecha inflacionaria", fontsize=13)
+    ax.set_title(
+        "Gasto turístico en Canarias: efecto de la subida de precios",
+        fontsize=13,
+    )
     ax.set_xlabel("Periodo")
     ax.set_ylabel("Millones €")
     ax.legend(frameon=False, loc="upper left")
     yfmt(ax)
     fig.tight_layout()
     fig.savefig(out_path, dpi=300, facecolor=PEARL_BG)
+    plt.close(fig)
+
 
 def fig_rolling(df: pd.DataFrame, out_path: Path):
+    """Figura 3: media móvil 12M (tendencia sin estacionalidad)."""
     roll = (
         df.set_index("periodo")[["gasto_nominal", "gasto_real"]]
           .rolling(window=12, min_periods=6, center=True)
           .mean()
           .reset_index()
     )
+
     fig, ax = plt.subplots(figsize=(12, 5.8))
     ax.plot(
         roll["periodo"], roll["gasto_nominal"],
@@ -182,12 +213,24 @@ def fig_rolling(df: pd.DataFrame, out_path: Path):
     )
     ax.grid(True, linestyle=":", alpha=0.55)
     ax.set_title("Gasto turístico suavizado (media móvil 12M)", fontsize=13)
+
+    # [AJUSTE] Subtítulo explicativo para público general
+    fig.text(
+        0.5, 0.93,
+        "Promedios de los últimos 12 meses. Datos mensuales de EGATUR, elaboración propia.",
+        ha="center", va="bottom", fontsize=10, color="#444444"
+    )
+
     ax.set_xlabel("Periodo")
     ax.set_ylabel("Millones €")
     ax.legend(frameon=False, loc="upper left")
     yfmt(ax)
-    fig.tight_layout()
+
+    # [AJUSTE] Reservar espacio arriba para el subtítulo
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(out_path, dpi=300, facecolor=PEARL_BG)
+    plt.close(fig)
+
 
 def main():
     ap = argparse.ArgumentParser(
@@ -200,22 +243,24 @@ def main():
         "--base-year",
         type=int,
         default=2019,
-        help="Año de base (=100) para deflactar (por defecto 2019)"
+        help="Año de base (=100) para deflactar (por defecto 2019)",
     )
     ap.add_argument(
         "--only-deflate",
         action="store_true",
-        help="Solo calcula y guarda el CSV (no figuras)"
+        help="Solo calcula y guarda el CSV (no figuras)",
     )
     ap.add_argument(
         "--only-figures",
         action="store_true",
-        help="Solo genera figuras usando el CSV ya guardado"
+        help="Solo genera figuras usando el CSV ya guardado",
     )
     args = ap.parse_args()
 
     if args.only_deflate and args.only_figures:
-        raise SystemExit("❌ No tiene sentido usar --only-deflate y --only-figures a la vez.")
+        raise SystemExit(
+            "❌ No tiene sentido usar --only-deflate y --only-figures a la vez."
+        )
 
     if args.only_figures:
         df = pd.read_csv(args.out, parse_dates=["periodo"]).sort_values("periodo")
@@ -230,14 +275,13 @@ def main():
     if not args.only_deflate:
         fig_basica(df_fig, FIG_BASE)
         fig_gap(df_fig,    FIG_GAP)
-        fig_rolling(df_fig,FIG_ROLL)
+        fig_rolling(df_fig, FIG_ROLL)
         print("📈 Figuras generadas:")
         print(f"   - {FIG_BASE}")
         print(f"   - {FIG_GAP}")
         print(f"   - {FIG_ROLL}")
 
+
 if __name__ == "__main__":
     main()
-
-
 

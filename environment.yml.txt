@@ -1,0 +1,23 @@
+name: turismo
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - plotly
+  - openpyxl
+  - pyarrow
+  - jupyterlab
+  - ipykernel
+  - notebook
+  - requests
+  - tqdm
+  - pip
+  - pip>=24.0
+  - pip:
+      - country_converter
+      - pycountry
