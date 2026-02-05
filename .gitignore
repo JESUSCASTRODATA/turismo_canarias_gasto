@@ -43,8 +43,9 @@ docs/site_libs/
 
 # HTML / TEX generados
 README.html
-docs/*.html
+README_files/
 docs/*.tex
+docs/**/*.html
 docs/*.log
 
 # ===========================
@@ -74,3 +75,4 @@ notebook/.ipynb_checkpoints/
 # QUARTO NOTEBOOKS
 # ===========================
 **/*.quarto_ipynb
+
