@@ -4,6 +4,9 @@
 .DS_Store
 Thumbs.db
 *.log
+*.aux
+*.toc
+*.out
 
 # Jupyter
 .ipynb_checkpoints/
@@ -16,8 +19,7 @@ Untitled.ipynb
 .Rproj.user/
 
 # ===========================
-# ENTORNOS / DEPENDENCIAS
-# (no tienes .venv ahora, pero por si acaso)
+# ENTORNOS / PYTHON / R
 # ===========================
 .venv/
 env/
@@ -31,50 +33,44 @@ __pycache__/
 # QUARTO / ARCHIVOS GENERADOS
 # ===========================
 .quarto/
-README_files/
 _site/
+**/_site/
+docs/_site/
 docs/.quarto/
 docs/informe_final_files/
-docs/_site/
+docs/output/
+docs/site_libs/
 
 # HTML / TEX generados
 README.html
-docs/informe_final.html
-docs/metodologia.html
-docs/informe_final.log
-docs/informe_final.tex
-
-# Sitio renderizado (quarto publish)
-docs/_site/
-docs/_freeze/
+docs/*.html
+docs/*.tex
+docs/*.log
 
 # ===========================
-# DATOS (NO SUBIR RAW NI PROCESADOS)
+# DATOS
+# Política: RAW fuera, PROCESSED dentro
 # ===========================
 data/raw/
-data/processed/
 data/diagnostico/
 diagnostics/
 
+# SI QUIERES EXCLUIR PROCESSED, descomenta:
+# data/processed/
+
 # ===========================
 # NOTEBOOKS
-# (dejamos solo el principal)
 # ===========================
 notebook/.ipynb_checkpoints/
-# Si en algún momento no quieres versionar el notebook, descomenta:
-# notebook/turismo_canarias.ipynb
 
 # ===========================
-# SALIDAS DUPLICADAS (SITE)
-# ===========================
-# El _site ya contiene copias de output/figures y output/tables → no hace falta subirlo
-_site/
-
-# ===========================
-# OPCIONAL: ARCHIVOS TEMPORALES / BACKUPS
+# OBJETOS TEMPORALES / BACKUPS
 # ===========================
 *.tmp
 *.bak
 *.old
 
-/.quarto/
+# ===========================
+# QUARTO NOTEBOOKS
+# ===========================
+**/*.quarto_ipynb

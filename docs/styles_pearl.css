@@ -1,0 +1,214 @@
+/* ----------------------------------------------------------
+   ESTILO PEARL PARA INFORMES QUARTO
+   Fondo #FAF9F6 + estética limpia para texto y figuras
+   Compatible con paleta Okabe–Ito
+----------------------------------------------------------- */
+
+body {
+  background-color: #FAF9F6;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #222222;
+  padding: 1.5rem 0;
+}
+
+/* ----------------------------------------------------------
+   CONTENIDO PRINCIPAL
+----------------------------------------------------------- */
+
+/* Columna principal real (tema Cosmo) */
+main.content {
+  max-width: 1000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quarto-content {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ----------------------------------------------------------
+   TOC (ÍNDICE LATERAL DERECHO)
+----------------------------------------------------------- */
+
+.sidebar.sidebar-navigation {
+  max-width: 200px !important;        /* ancho reducido */
+  font-size: 0.90rem !important;      /* menos dominante */
+}
+
+.sidebar {
+  margin-left: 3rem !important;       /* separación con el texto */
+}
+
+.sidebar nav li a,
+.sidebar nav ul li a {
+  font-size: 0.90rem !important;
+  color: #444444 !important;
+  line-height: 1.3 !important;
+}
+
+.sidebar nav li a.active {
+  color: #0072B2 !important;          /* Okabe–Ito azul */
+  font-weight: 600 !important;
+}
+
+.sidebar .sidebar-section {
+  border-left: 1px solid #DDDDDD !important;
+}
+
+/* ----------------------------------------------------------
+   CABECERA: TÍTULO → LOGO → AUTOR → FECHA → NOTA
+----------------------------------------------------------- */
+
+/* Contenedor general del bloque de título */
+#title-block-header {
+  text-align: center !important;
+  margin-top: 0.2rem !important;
+  margin-bottom: 1.0rem !important;
+}
+
+/* Contenedor del título */
+.quarto-title {
+  margin-bottom: 0.4rem;
+}
+
+/* Título principal */
+h1.title {
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+/* Ocultar etiquetas tipo "AUTOR/A" y "FECHA DE PUBLICACIÓN" */
+.quarto-title-meta-heading {
+  display: none !important;
+}
+
+/* Metadatos (autor + fecha) centrados en bloque */
+.quarto-title-meta {
+  display: block !important;
+  text-align: center !important;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.2rem !important;
+  font-size: 0.95rem;
+  color: #444444;
+}
+
+/* Autor */
+.quarto-title-meta-author {
+  font-size: 1rem !important;
+  letter-spacing: 0.02em;
+  color: #333333 !important;
+  margin-bottom: 0.15rem !important;
+  text-transform: none !important;
+  font-weight: 500;
+}
+
+/* Fecha de publicación */
+.quarto-title-meta-date {
+  font-size: 0.95rem !important;
+  color: #666666 !important;
+  margin-top: 0.2rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em;
+}
+
+/* LOGO + nota metodológica */
+.logo-portada {
+  text-align: center;
+  margin-top: 0.4rem !important;      /* debajo del título */
+  margin-bottom: 0.6rem !important;
+}
+
+.logo-portada img {
+  width: 120px;
+  opacity: 0.96;
+}
+
+.logo-portada .nota-fuente {
+  font-size: 0.80rem;
+  color: #555555;
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------
+   TITULARES (resto del informe)
+----------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+/* ----------------------------------------------------------
+   SEPARADORES
+----------------------------------------------------------- */
+
+hr {
+  border: none;
+  border-top: 1px solid #DDDDDD;
+  width: 60%;
+  margin: 1.4rem auto;
+}
+
+/* ----------------------------------------------------------
+   FIGURAS
+----------------------------------------------------------- */
+
+.quarto-figure img,
+img {
+  max-width: 85%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #FAF9F6;
+  border-radius: 4px;
+}
+
+.quarto-figure {
+  margin-top: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+/* ----------------------------------------------------------
+   TABLAS
+----------------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.97rem;
+}
+
+table th,
+table td {
+  border: 1px solid #DDDDDD;
+  padding: 6px 10px;
+}
+
+/* ----------------------------------------------------------
+   CÓDIGO
+----------------------------------------------------------- */
+
+pre code {
+  background: #F0EEEA;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: block;
+  font-size: 0.92rem;
+}
+
+/* ----------------------------------------------------------
+   BLOCKQUOTES
+----------------------------------------------------------- */
+
+blockquote {
+  border-left: 4px solid #0072B2;     /* Okabe–Ito azul */
+  padding-left: 1rem;
+  margin-left: 0;
+  color: #444444;
+}

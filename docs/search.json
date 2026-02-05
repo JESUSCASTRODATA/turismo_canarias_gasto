@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "docs/informe_final.html",
+    "href": "docs/informe_final.html",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "",
+    "text": "Este informe analiza la evolución del gasto turístico en Canarias empleando datos oficiales del INE (EGATUR y FRONTUR) y del ISTAC.\nLas series se integran, limpian y armonizan mediante un pipeline reproducible en Python, cubriendo el periodo 2016–2024.\nLos valores monetarios se ajustan por inflación mediante un empalme IPC Base 2016 ↔︎ Base 2021.\nPrincipales hallazgos:\n\nRecuperación clara pero condicionada por la inflación: El gasto turístico real muestra una recuperación sólida, alcanzando niveles cercanos o superiores a los de 2019. Sin embargo, una parte importante del crecimiento nominal post-2022 es absorbida por la inflación, ampliando la brecha nominal-real a máximos del periodo analizado (Figura 7).\nCrecimientos reales consistentes en Francia e Italia: Estos mercados lideran el crecimiento real en el periodo completo, con tasas compuestas anuales (CAGR) del 5.5% y 3.8% respectivamente (Figura 14).\nDescenso persistente en Países Nórdicos: El mercado nórdico presenta una contracción real continuada (CAGR del -2.4%), lo que indica una pérdida de relevancia dentro del mix de gasto.\nMayor aportación económica por visitante: El gasto medio real por turista aumenta de forma constante desde 2022 (Figura 12), reflejando un incremento en el valor económico por visitante.\nPatrón estacional estable: La estacionalidad del gasto (picos en marzo, julio y noviembre) permanece estable (Figura 10), lo que facilita una planificación operativa más estable.\n\nEste análisis describe tendencias observadas en datos oficiales y no establece relaciones causales."
+  },
+  {
+    "objectID": "docs/informe_final.html#visión-general-de-las-series",
+    "href": "docs/informe_final.html#visión-general-de-las-series",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "3.1 2.1 Visión general de las series",
+    "text": "3.1 2.1 Visión general de las series\nFigura 1. Tendencia del gasto EGATUR (2016–2024) \nInterpretación: La serie nominal muestra un crecimiento sostenido entre 2016 y 2019, seguido de una caída abrupta durante la COVID-19. A partir de 2022 se observa una recuperación intensa y progresiva, con valores que convergen hacia los máximos pre-pandemia. La media móvil confirma una tendencia ascendente estable en el tramo final.\nFigura 2. Tendencia de turistas ISTAC (2016–2024)  Interpretación: El volumen de turistas se mantiene estable hasta 2019, sufre un descenso histórico en 2020–2021 y comienza a recuperarse durante 2022. La media móvil indica un retorno gradual hacia los niveles habituales de la serie."
+  },
+  {
+    "objectID": "docs/informe_final.html#resumen-de-datasets",
+    "href": "docs/informe_final.html#resumen-de-datasets",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "3.2 2.2 Resumen de datasets",
+    "text": "3.2 2.2 Resumen de datasets\n\nEGATUR (INE): Gasto total y medio (2016–2024).\n\nFRONTUR (INE): Visitantes internacionales (2016–2024).\n\nISTAC: Turistas receptores (2000–2024).\n\nIPC Base 2016 / 2021 (INE): Índice general para deflactación."
+  },
+  {
+    "objectID": "docs/informe_final.html#tablas-qa-disponibles",
+    "href": "docs/informe_final.html#tablas-qa-disponibles",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "4.1 Tablas QA disponibles",
+    "text": "4.1 Tablas QA disponibles\n\n\n\n\n\n\nImportanteTablas QA generadas automáticamente\n\n\n\n\n\nEstas tablas permiten:\n\nvalidar continuidad temporal,\ndetectar meses duplicados,\ncomprobar valores anómalos,\nasegurar consistencia frente a fuentes oficiales.\n\nLos QA se generan automáticamente tras cada ejecución del pipeline.\nArchivos: - qa_egatur_canarias_mensual.csv - qa_egatur_canarias_mensual.json - qa_ipc_canarias.json - qa_istac_turistas_canarias.json - anomalias_egatur_canarias_mensual.csv - anomalias_istac_turistas_canarias.csv - istac_meses_rellenados.csv"
+  },
+  {
+    "objectID": "docs/informe_final.html#índice-ipc-y-empalme",
+    "href": "docs/informe_final.html#índice-ipc-y-empalme",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "5.1 4.1 Índice IPC y empalme",
+    "text": "5.1 4.1 Índice IPC y empalme\nFigura 3. IPC Canarias (2016–2022) \nInterpretación: La serie muestra un crecimiento acumulado constante del nivel de precios desde 2016, con una aceleración notable a partir de 2021. Esto confirma la necesidad de deflactar para interpretar correctamente la evolución real del gasto turístico.\nFigura 4. Validación del empalme \nInterpretación: Las series Base 2016 y Base 2021 se alinean correctamente en el punto de anclaje, mostrando continuidad sin saltos estructurales. La validación visual indica que el empalme permite construir una serie única estable para deflactación sin modificar la tasa de inflación oficial.\nFigura 5. Sensibilidad del empalme \nInterpretación: El análisis de sensibilidad evidencia que las diferencias entre alternativas de anclaje son pequeñas y no afectan de forma significativa la interpretación general de la tendencia.\nMétodo aplicado:\n\nSerie Base 2016 hasta 2021.\n\nSerie Base 2021 desde 2022.\n\nFactor de enlace en diciembre de 2021.\n\nReescalado para continuidad.\n\nCálculo de gasto real deflactado."
+  },
+  {
+    "objectID": "docs/informe_final.html#tendencia-total-q1-gasto-real",
+    "href": "docs/informe_final.html#tendencia-total-q1-gasto-real",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "7.1 6.1 Tendencia Total (Q1: Gasto Real)",
+    "text": "7.1 6.1 Tendencia Total (Q1: Gasto Real)\n\n7.1.1 6.1.1 Evolución del gasto nominal y real\nFigura 6. Gasto turístico suavizado (media móvil 12M) \nInterpretación: La comparación suavizada muestra que el gasto nominal (línea azul) se recupera con mayor rapidez que el gasto real (línea naranja). Aunque la actividad turística converge hacia niveles de 2019, una parte del valor nominal reciente está condicionada por la inflación. La tendencia suavizada refleja una recuperación sostenida en el periodo post-pandemia.\nFigura 7. Brecha nominal–real (Gasto mensual) \nInterpretación: La brecha entre gasto nominal y real se amplía desde 2021, reflejando presiones inflacionarias significativas. La divergencia confirma que el análisis en valores reales es imprescindible para evaluar la evolución económica sin el sesgo de precios.\nFigura 8. Gasto anualizado (suma móvil 12M) \nInterpretación: La suma móvil anualizada confirma el patrón de crecimiento sostenido del gasto real a lo largo de 2022–2024, representando el indicador más estable de recuperación económica total.\nFigura 9. Ratio nominal / real \nInterpretación: El ratio nominal/real alcanza valores elevados en 2022, reflejando el impacto de los aumentos de precios. Este comportamiento subraya la importancia de ajustar todas las series económicas por inflación."
+  },
+  {
+    "objectID": "docs/informe_final.html#gasto-medio-y-valor-económico-q3",
+    "href": "docs/informe_final.html#gasto-medio-y-valor-económico-q3",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "7.2 6.2 Gasto Medio y Valor Económico (Q3)",
+    "text": "7.2 6.2 Gasto Medio y Valor Económico (Q3)\nFigura 10. Gasto medio real por turista (2016–2024) \nInterpretación: El gasto medio real por visitante (línea amarilla) aumenta de forma sostenida desde 2022, indicando mayor aportación económica por turista. El valor actual supera la media histórica 2016–2019.\nFigura 11. Gasto medio real por turista (sin 2020–2021) \nInterpretación: La exclusión del periodo pandémico revela una tendencia ascendente más limpia, confirmando que el incremento no es un rebote estadístico sino un comportamiento estable.\nFigura 12. Gasto medio real por turista según país (Media 2016–2024) \nInterpretación: Países Nórdicos y Alemania muestran un gasto medio real superior a la media, posicionándolos como mercados de mayor valor. Reino Unido, Italia y Francia, aunque importantes en volumen, se sitúan en valores cercanos a la media."
+  },
+  {
+    "objectID": "docs/informe_final.html#estacionalidad-q4",
+    "href": "docs/informe_final.html#estacionalidad-q4",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "7.3 6.3 Estacionalidad (Q4)",
+    "text": "7.3 6.3 Estacionalidad (Q4)\nFigura 13. Calendario estacional \nInterpretación: El calendario estacional confirma un patrón estable, con picos recurrentes en marzo, julio y noviembre. La pandemia alteró niveles pero no la estructura temporal de la demanda.\nFigura 14. Small multiples anual \nInterpretación: Aunque 2020–2021 presentan caídas excepcionales, la estacionalidad regresa gradualmente a su patrón histórico en los años posteriores."
+  },
+  {
+    "objectID": "docs/informe_final.html#estructura-por-mercados-q2",
+    "href": "docs/informe_final.html#estructura-por-mercados-q2",
+    "title": "Evolución del Gasto Turístico en Canarias (2016–2024)",
+    "section": "7.4 6.4 Estructura por Mercados (Q2)",
+    "text": "7.4 6.4 Estructura por Mercados (Q2)\nFigura 15. CAGR por país (2016–2024) \nInterpretación: Italia (5.5%) y Francia (3.8%) lideran el crecimiento real acumulado. Países Nórdicos (-2.4%) muestra una contracción persistente. Reino Unido y Alemania, aunque con gran peso, crecen moderadamente.\nFigura 16. Gasto real por país (M€) \nInterpretación: Reino Unido mantiene el volumen más alto. Países Nórdicos sigue sin alcanzar su máximo de 2019. Francia e Italia muestran trayectorias ascendentes.\nFigura 17. Peso relativo por país (2016–2024) \nInterpretación: La estructura muestra un aumento relativo de Francia e Italia y una contracción nórdica, lo que indica un cambio gradual en la composición del gasto real."
+  }
+]

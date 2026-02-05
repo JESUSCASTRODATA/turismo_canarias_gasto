@@ -1,0 +1,189 @@
+---
+title: "Informe Estratégico para la Planificación Turística (2016–2024)"
+subtitle: "Evolución del gasto real y tendencias por mercados emisores"
+author: "Jesús Castro · JESUSCASTRODATA"
+date: today
+lang: es
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    self-contained: false
+    css: ../styles_pearl.css
+
+  pdf:
+    documentclass: article
+    toc: false
+    number-sections: false
+    include-in-header: ../header-pearl.tex
+    geometry:
+      - top=2.5cm
+      - bottom=2.2cm
+      - left=2.2cm
+      - right=2.2cm
+---
+
+<div class="logo-portada">
+  <img src="../assets/logo_jcd_transparente1.png" alt="Logo JESUSCASTRODATA">
+  <p class="nota-fuente">
+    Informe basado en datos oficiales (INE, ISTAC).
+  </p>
+</div>
+
+# Resumen ejecutivo
+
+Este documento analiza la evolución del gasto turístico en Canarias entre 2016 y 2024.  
+Las cifras están ajustadas por inflación, lo que permite evaluar el impacto económico real del sector sin el efecto distorsionador de los precios.
+
+## Conclusiones principales
+
+1. **El gasto real recupera niveles similares o superiores a 2019**, aunque el crecimiento nominal reciente está claramente influido por la inflación.  
+2. **El gasto medio por visitante crece de manera estable desde 2022**, lo que apunta a un perfil turístico de mayor valor económico.  
+3. **Francia e Italia destacan al alza**, mientras que el mercado nórdico continúa en retroceso.  
+4. **La estacionalidad del gasto se mantiene estable**, con picos sistemáticos en marzo, julio y noviembre.
+
+---
+
+# Situación general del turismo en Canarias
+
+El turismo continúa siendo el eje económico del archipiélago.  
+Entre 2016 y 2024 se observa:
+
+- recuperación notable del gasto real tras la pandemia,  
+- normalización del volumen de visitantes,  
+- distorsión nominal por la inflación,  
+- aumento sostenido del gasto medio por turista.
+
+Diferenciar entre gasto nominal y real es fundamental. El primero puede sugerir crecimientos que en realidad responden al encarecimiento generalizado de servicios.
+
+---
+
+# Principales tendencias observadas
+
+## Evolución del gasto turístico total
+
+![](../output/figures/gasto_nominal_vs_real_rolling12.png){width=100%}
+
+**Lectura de los datos:**  
+Desde 2022, el gasto real mantiene un crecimiento sostenido. La brecha con la serie nominal refleja el impacto inflacionario acumulado.
+
+En términos estratégicos, se observa un sector que avanza con estabilidad, aunque condicionado por la evolución de los precios.
+
+---
+
+## Brecha entre gasto nominal y gasto real
+
+![](../output/figures/gasto_nominal_vs_real_gap.png){width=100%}
+
+**Lectura de los datos:**  
+La diferencia entre ambas curvas se acentúa a partir de 2021. Esto exige prudencia al interpretar cifras nominales, especialmente en procesos presupuestarios o evaluaciones de campañas.
+
+Un seguimiento periódico basado en gasto real proporcionaría una visión más precisa de la evolución del sector.
+
+---
+
+## Evolución del número de turistas
+
+![](../output/figures/istac_turistas_canarias_tendencia.png){width=100%}
+
+**Lectura de los datos:**  
+El volumen turístico recupera su trayectoria natural desde 2022, alcanzando niveles previos a la pandemia.
+
+Esta estabilización permite planificar con mayor seguridad servicios públicos esenciales, como transporte, limpieza, seguridad o eventos.
+
+---
+
+# Mercados emisores: evolución comparada
+
+## Tasas de crecimiento diferenciadas
+
+![](../output/figures/q3_cagr_paises.png){width=100%}
+
+**Lectura de los datos:**  
+Francia e Italia encabezan el crecimiento real del periodo.  
+El mercado nórdico sigue retrocediendo.  
+Reino Unido y Alemania se mantienen relativamente estables.
+
+**Consideraciones estratégicas:**  
+- Para Francia e Italia: oportunidad de consolidar conectividad y promoción.  
+- Para los mercados nórdicos: analizar barreras de precio, rutas o adecuación del producto turístico.  
+- Para Reino Unido y Alemania: acciones de mantenimiento y fidelización.
+
+---
+
+## Participación relativa en el gasto total
+
+![](../output/figures/q2_peso_paises_stack.png){width=100%}
+
+**Lectura de los datos:**  
+El peso relativo de Francia e Italia aumenta de forma continua.  
+El bloque nórdico desciende de manera progresiva.
+
+Esto justifica un ajuste de los recursos promocionales hacia los mercados con mayor dinamismo real.
+
+---
+
+# Gasto medio por visitante
+
+![](../output/figures/q1_gasto_medio_real_total.png){width=100%}
+
+**Lectura de los datos:**  
+Desde 2022, el gasto medio real supera de forma sostenida los niveles previos a la pandemia.
+
+**Consideraciones estratégicas:**  
+Esta tendencia refuerza la oportunidad de desarrollar productos turísticos orientados a perfiles de mayor valor: gastronomía, bienestar, turismo activo, cultura y naturaleza especializada.
+
+---
+
+# Comportamiento estacional del gasto
+
+![](../output/figures/gasto_calendar_estacional.png){width=100%}
+
+**Lectura de los datos:**  
+Los picos de gasto se repiten con notable precisión temporal: marzo, julio y noviembre.
+
+Esta recurrencia facilita la planificación operativa y abre margen para acciones de desestacionalización en meses valle.
+
+---
+
+# Implicaciones para la planificación estratégica
+
+## 1. Refuerzo de la conectividad con Francia e Italia
+Los datos confirman un crecimiento estructural sostenido.  
+Consolidar rutas e incentivar nuevas conexiones puede multiplicar su aportación al gasto real.
+
+## 2. Revisión del posicionamiento en mercados nórdicos
+La contracción exige un análisis de barreras específicas: precios, conectividad, competencia u oferta.
+
+## 3. Impulso de productos turísticos de mayor valor
+El aumento del gasto medio avala la expansión de segmentos premium de gastronomía, bienestar, cultura o naturaleza.
+
+## 4. Adopción de un panel oficial basado en gasto real
+La inflación distorsiona las cifras nominales.  
+Incorporar indicadores ajustados por precios aportaría rigor a la planificación presupuestaria.
+
+---
+
+# Conclusión
+
+El turismo canario muestra una recuperación sólida basada en gasto real, no únicamente en cifras nominales.  
+Las diferencias entre mercados emisores permiten orientar recursos y estrategias de forma más eficiente.
+
+Este informe proporciona una base cuantitativa clara para apoyar decisiones de promoción, conectividad y desarrollo de producto.
+
+---
+
+# Nota metodológica
+
+Los datos proceden del INE (EGATUR, FRONTUR) y del ISTAC.  
+Las cifras monetarias se ajustaron mediante empalme de IPC Bases 2016 y 2021.  
+El análisis cubre datos mensuales 2016–2024.  
+Los indicadores incluyen gasto real, gasto medio, tasas de crecimiento por país, participación relativa y estacionalidad.
+
+Las visualizaciones se generaron mediante procesos reproducibles de limpieza, validación y análisis.  
+Puede facilitarse un detalle metodológico ampliado si se requiere.
+El análisis ha sido elaborado siguiendo estándares de transparencia y reproducibilidad de datos oficiales.
+
